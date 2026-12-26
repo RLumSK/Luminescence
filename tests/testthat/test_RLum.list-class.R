@@ -359,3 +359,22 @@ test_that("show(): empty object and originator fallback", {
   expect_true(any(grepl("originator:\\s+\\(not set\\)",
                         capture.output(show(e3)))))
 })
+
+test_that("show(): ASCII fallback for non-UTF-8 locales", {
+  testthat::skip_on_cran()
+
+  ## simulate a non-UTF-8 locale: .tout_tree uses ASCII characters, and the
+  ## continuation line under a non-last class block uses "|" instead of "│"
+  testthat::local_mocked_bindings(
+    .tout_tree = c(rule = "-", branch = "+-", last = "\\-", times = "x"),
+    .package = "Luminescence")
+
+  a2 <- set_RLum("RLum.Analysis")
+  obj2 <- set_RLum("RLum.list", .Data = list(a, r, a2))
+  out <- capture.output(show(obj2))
+  expect_true(any(grepl("+- RLum.Analysis x 2", out, fixed = TRUE)))
+  expect_true(any(grepl("\\- RLum.Results x 1", out, fixed = TRUE)))
+  ## continuation lines under the non-last class block contain "|"
+  expect_true(any(grepl("^  \\|  ", out)))
+  expect_false(any(grepl("\u2502", out, fixed = TRUE)))
+})
