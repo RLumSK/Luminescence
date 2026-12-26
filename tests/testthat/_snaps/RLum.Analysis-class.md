@@ -1,7 +1,7 @@
 # snapshot tests
 
     
-    ──── RLum.Analysis-class ─────────────────────────────────────────────────────────
+    ──── RLum.Analysis-class ──────────────────────────────────
       originator:     show()
       protocol:       unknown
       info elements:  0
@@ -11,7 +11,7 @@
 ---
 
     
-    ──── RLum.Analysis-class ─────────────────────────────────────────────────────────
+    ──── RLum.Analysis-class ──────────────────────────────────
       originator:     read_XSYG2R()
       protocol:       SAR
       info elements:  0
